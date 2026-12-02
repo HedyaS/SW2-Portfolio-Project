@@ -340,6 +340,13 @@ the following form: YYYY.0M.0D.
 - Designed a <!-- insert name of component 2 here --> component
 - Designed a <!-- insert name of component 3 here --> component
 ```
+2026.12.02
+Added interests section
+Added component 1 (neuron) design
+Added component 1 (FeatureNeuron) design
+
+
+
 
 Here `YYYY.MM.DD` would be the date of your submission, such as 2024.04.21.
 
