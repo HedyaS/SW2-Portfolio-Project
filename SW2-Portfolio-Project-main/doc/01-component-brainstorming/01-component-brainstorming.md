@@ -241,6 +241,9 @@ will likely refine your design to make your implementation easier to use.
         return sum;
       }
 
+
+
+
 - Component Design #2: FeatureNeuron
 
   - **Description**:
