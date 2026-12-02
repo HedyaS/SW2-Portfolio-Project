@@ -258,6 +258,8 @@ will likely refine your design to make your implementation easier to use.
       - Yes, like components that inherit from Standard, clear, newInstance, and trasferFrom mutate this. Adding features and training also mutate this.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
+
+
       - Yes, removeAnyFeature needs to return both a name and a weight, so i would add a small immutabe nested class FeatureNeauron.Feature with name() and weight() methods which would be similar to Map.Pair. Since it only holds a String (immutable) ad double returning it would not create aliasing problems.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
