@@ -241,7 +241,8 @@ will likely refine your design to make your implementation easier to use.
         return sum;
       }
 
-- Component Design #2: <!-- TODO: give component a name then delete this comment -->
+- Component Design #2: FeatureNeuron
+
   - **Description**:
     - I woul dsay the purpous of this componeent is to model an artificial nwhose weights are lableed by feature name instead of an index. For example a neuron which estimates a patirnts risk would have weights of age, heartrate, glucose, etc. It would also have a bias. The output uses the sigmoid function, so it would always be between 0 and 1 and can be read as a probability(like logistic regression). The advatage of this desig would be that this would be more interpritable- the client would be able to ask which feature has the leargest weight and that is the first step in explainning why a model can made that prediction. The kernal would bhave like a small Map from the names and weights and the secondary methods add the neuro behavior on top.
   - **Kernel Methods**:
