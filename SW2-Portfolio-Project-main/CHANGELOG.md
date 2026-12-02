@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
+
+
+## [2026.12.02]
+
+### Added
+- Added interests section in 01 component-brainstorming
+- Added component 1 (neuron) design in 01 component-brainstorming
+- Added component 1 (FeatureNeuron) design in 01 component-brainstorming
+
+
+
 ## [Unreleased]
 
 - Fixed an issue where the course URLs dropped the `web-sw1` paths
