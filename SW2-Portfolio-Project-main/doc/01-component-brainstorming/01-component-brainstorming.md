@@ -106,8 +106,8 @@ Below is further rationale/explanation for the rubric items above:
 > brainstorming. Plus it helps us get to know you better! Feel free to share
 > images in this section.
 
-Answer:  
-  I am really interesting in working within the itersection of computer science and healthcare. Spesifically, i would like to work with LLMs ad AI as well. I have some experience reaserching the model STATE and i have tried to start my own projects before, but i never really saw them through. I am glad this assisngmed gives me the fredom to make my own project and also counts as a grade as it gived me motivation to finish a project of my own. I am currently iteresested in reaserch, I was recently introducd to bacteriophages on a previous class, and I am really interested by them, so I would like to somehow work iwth them in the future. But for now, I am trying to start some basic/introductory biology/health related projects. 
+Answer:
+  I am really interesting in working within the itersection of computer science and healthcare. Spesifically, i would like to work with LLMs ad AI as well. I have some experience reaserching the model STATE and i have tried to start my own projects before, but i never really saw them through. I am glad this assisngmed gives me the fredom to make my own project and also counts as a grade as it gived me motivation to finish a project of my own. I am currently iteresested in reaserch, I was recently introducd to bacteriophages on a previous class, and I am really interested by them, so I would like to somehow work iwth them in the future. But for now, I am trying to start some basic/introductory biology/health related projects.
 
 ## Assignment
 
@@ -207,17 +207,17 @@ will likely refine your design to make your implementation easier to use.
 
 > Please use this section to share your designs.
 
-- Component Design #1: Neuron 
+- Component Design #1: Neuron
   - **Description**:
-    - The purpous of this component is to model a single artificial neuron on a neural network. Its state is an ordered list of input weights(w) and a bias. Given inputs(x), the neuron computes the weighted sum as z and passes it through an activation function and it can adjust its weights to reduce its error(the training part). The intent of this design is to keep the kernal as small as possible. The kernal only adds/removes inputs and swaps sigle values in and out. All of the actual math should be in the secondary interface. 
+    - The purpous of this component is to model a single artificial neuron on a neural network. Its state is an ordered list of input weights(w) and a bias. Given inputs(x), the neuron computes the weighted sum as z and passes it through an activation function and it can adjust its weights to reduce its error(the training part). The intent of this design is to keep the kernal as small as possible. The kernal only adds/removes inputs and swaps sigle values in and out. All of the actual math should be in the secondary interface.
   - **Kernel Methods**:
-    - void addInut(double w)- adds a new input to the end of this withough a weight of w, double replaceWeight(int i, double w)- replaces the weight of input i with w and reports the old weight (it reqiers 0<=i< numInputs()),double replaceBias(double b)- replaces the bias of this with b and reports the old bias, int numInputs()- reports the number of iputs/weights of this 
+    - void addInut(double w)- adds a new input to the end of this withough a weight of w, double replaceWeight(int i, double w)- replaces the weight of input i with w and reports the old weight (it reqiers 0<=i< numInputs()),double replaceBias(double b)- replaces the bias of this with b and reports the old bias, int numInputs()- reports the number of iputs/weights of this
   - **Secondary Methods**:
     - double weightedSum(doule[] inputs)- it reports the calculated weighted sum and reqiers inputs.length == numInputs(), double activate(double[] inputs, Activation f)- reports the f(weightedSum(inputs)) which is basically the neurons output, void train(doublt[] inputs, double target, double learnigRate, Activation f)- it does one step of perceptron learning rule and it edits/changed each weight and bias, void randomize(int n)- rests this to n inputs with small random weights and a bias of 0- how a standard neuron would start before training
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - yes- it inherits from standard so clear, new instance, and transferFrom mutate this, the main idea of a neuron is that its weights change while it learns, so addInut, replaceWeight, train, and randomize also all mutate this 
+      - yes- it inherits from standard so clear, new instance, and transferFrom mutate this, the main idea of a neuron is that its weights change while it learns, so addInut, replaceWeight, train, and randomize also all mutate this
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
       - no, I don't think so, everyweight and bias is a double and the inputs are passed as a double so methods only take and return primitives. So o internal data are handed back to the client so it avoids aliasing
@@ -243,7 +243,7 @@ will likely refine your design to make your implementation easier to use.
 
 - Component Design #2: <!-- TODO: give component a name then delete this comment -->
   - **Description**:
-    - I woul dsay the purpous of this componeent is to model an artificial nwhose weights are lableed by feature name instead of an index. For example a neuron which estimates a patirnts risk would have weights of age, heartrate, glucose, etc. It would also have a bias. The output uses the sigmoid function, so it would always be between 0 and 1 and can be read as a probability(like logistic regression). The advatage of this desig would be that this would be more interpritable- the client would be able to ask which feature has the leargest weight and that is the first step in explainning why a model can made that prediction. The kernal would bhave like a small Map from the names and weights and the secondary methods add the neuro behavior on top. 
+    - I woul dsay the purpous of this componeent is to model an artificial nwhose weights are lableed by feature name instead of an index. For example a neuron which estimates a patirnts risk would have weights of age, heartrate, glucose, etc. It would also have a bias. The output uses the sigmoid function, so it would always be between 0 and 1 and can be read as a probability(like logistic regression). The advatage of this desig would be that this would be more interpritable- the client would be able to ask which feature has the leargest weight and that is the first step in explainning why a model can made that prediction. The kernal would bhave like a small Map from the names and weights and the secondary methods add the neuro behavior on top.
   - **Kernel Methods**:
     - void addFeature(String name, double w)- adds the feature name with the weight to this and it reqiers name that is not already in this, FeatureNeuron.Feature remove AnyFeature()- would remove and arbitary feature from this and reports it as a name,weigh pair and it would reqier numFeatures()>0. This would let secondary methods love over every feature ithought exposing the actual internal representaion, int numFeatures()- reports the number of features of this, double replaceBias(double b)- replaces the bias with b and reports the old bias
   - **Secondary Methods**:
@@ -251,16 +251,16 @@ will likely refine your design to make your implementation easier to use.
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - Yes, like components that inherit from Standard, clear, newInstance, and trasferFrom mutate this. Adding features and training also mutate this. 
+      - Yes, like components that inherit from Standard, clear, newInstance, and trasferFrom mutate this. Adding features and training also mutate this.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - Yes, removeAnyFeature needs to return both a name and a weight, so i would add a small immutabe nested class FeatureNeauron.Feature with name() and weight() methods which would be similar to Map.Pair. Since it only holds a String (immutable) ad double returning it would not create aliasing problems. 
+      - Yes, removeAnyFeature needs to return both a name and a weight, so i would add a small immutabe nested class FeatureNeauron.Feature with name() and weight() methods which would be similar to Map.Pair. Since it only holds a String (immutable) ad double returning it would not create aliasing problems.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
       - No, I don't think this would need any enums because the design always uses the sigmoid activation
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - Yes, every secondary method uses a similar/same pattern. it would remove each feature with removeAnyFeature, se it, and store it in a remporary neuron, and then transferFrom the temproary neron back into this. train would use this pattern too, but it would add the updates weight to the temporary neuron instead of the old one. 
+      - Yes, every secondary method uses a similar/same pattern. it would remove each feature with removeAnyFeature, se it, and store it in a remporary neuron, and then transferFrom the temproary neron back into this. train would use this pattern too, but it would add the updates weight to the temporary neuron instead of the old one.
 
       Example: weightedSum:
 
