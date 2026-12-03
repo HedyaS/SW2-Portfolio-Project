@@ -286,26 +286,35 @@ will likely refine your design to make your implementation easier to use.
       }
 
 
-- Component Design #3: <!-- TODO: give component a name then delete this comment -->
+- Component Design #3: TrainableNeuron
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - I would say the purpose of this neuron would be to model and artificial neuro that also rememberes its own activation fuction. Instead of swapping single weightss n and out, the kernal moves the entire weight vector in and out at once, the same idea as the tree componentthat is built by assemblig and dsassembling instead of usig aliases. A secondary method disassembles the neuron nto an OSU Sequence<double> of weights plus a biasworks with them and assembles them back. Because the activation function is part of the state the client does not pass it into every call, and training can use that functions derrivitive. This design would be the closest to how real neuronal network libraries trat a neiron.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - void assemble(Sequence<Double> weights, double bias)- it replaces the weights of this with the entries of weights in order and the bias with bias, weights would be cleared and the activation function would be unchanged, double disassemble(Sequence<Double> weights)- would move all the weights of ths into weights and it would reort the bias and leave this with no inputs and a bias of 0 and a\the activation function would be unchaged. Activation replaceActivation(Activaion f)- would replace the activation functio of this with f and report the old one
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - void addInput(double w) would add a new input to the end of this with a weight f w, double output(Sequence<Double> inputs)- would report a formula where f(w0*x0+ ...+ w(n-1)*x(n-1) + b) where f is the stored activation, it would reqier inputs as one entry per weight, void train(Sequence<Double> inputs, double target, double learingRate)- would preform one step of the delta rule, it would change each weight by a formula and the bias by another formula, void applyWeightDecay(double lambda)- would multiply every weight by(1-lamda) - a simple form of regularization that would help prevent overfitting
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, it inherits from standard(clear, new instance, transferFrom mutate this) and assemble, disassemble, replaceActivatio and train all change the neuron
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No, there would not be any new internal classes but it uses the OSU Sequence<Double> component for passing weights and inputs. Because assemble moves/clears the clients sequence ad disassemble fills the clients sequence, the neuron never shares a reference with the client, which avoids aliasing
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, an enum TrainableNeuron.Activation with SIGMOID, RELU, and LINEAR- training needs each function's derivitive, so the enum would provide both apply(z) and derivitive(z), and a constant of a dfault leanrning rate of 0.1 would also be useful
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, every secondary methos follows the same patter thwre it disassembles, works with the Sequence, and then assembles.
+      Example: addInput-
+
+      public void addInput(double w){
+        //pulls thw weights out and remembers the bias
+        Sequence<Double> weights = new Sequence1L<>();
+        double b = this.disassemble(weights);
+        weights.add(weights.length(),w);
+        this.assemble(weights,b);
+      }
 
 ## Post-Assignment
 
