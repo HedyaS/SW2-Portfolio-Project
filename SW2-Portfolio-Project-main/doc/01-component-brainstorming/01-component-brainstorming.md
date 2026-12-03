@@ -1,8 +1,8 @@
 # Portfolio Part 1: Component Brainstorming
 
-- **Hedya Sangam**
-- **Sangam.4**
-- **12/9 11:59 pm**
+- **Name**: Hedya Sangam
+- **Dot Number**: sangam.4
+- **Due Date**: 12/9/2026 11:59pm
 
 ## Assignment Overview
 
