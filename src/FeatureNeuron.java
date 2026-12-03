@@ -1,54 +1,214 @@
 import components.map.Map;
+import components.map.Map1L;
 
 /**
- * Proof of concept for FeatureNeuron: an artificial neuron whose weights are
- * labeled by feature name (e.g., "age", "glucose").
+ * Proof of concept for {@code FeatureNeuron}: an artificial neuron whose
+ * weights are labeled by feature name (e.g., "age", "glucose").
+ *
+ * <p>
+ * Given a set of feature values, the neuron computes a weighted sum, passes it
+ * through the sigmoid function to get a prediction between 0 and 1, and can
+ * adjust its weights (train) to make better predictions.
+ *
+ * @author Hedya Sangam
  */
 public class FeatureNeuron {
 
-    // ---------- Representation (fields) ----------
-    // Maps each feature name to its weight
+    // =====================================================================
+    // Representation (fields)
+    // =====================================================================
+
+    /**
+     * Maps each feature name to its weight.
+     */
     private Map<String, Double> weights;
-    // The bias (a weight whose input is always 1)
+
+    /**
+     * The bias: a weight whose input is always 1.
+     */
     private double bias;
 
-    // Constructor: starts with no features and a bias of 0
+    // =====================================================================
+    // Constructor
+    // =====================================================================
+
+    /**
+     * Creates a neuron with no features and a bias of 0.
+     *
+     * @ensures numFeatures() = 0 and bias = 0
+     */
     public FeatureNeuron() {
-        // TODO: make weights a new Map1L, set bias to 0
+        this.weights = new Map1L<>();
+        this.bias = 0.0;
     }
 
-    // ---------- Kernel methods ----------
-    // Adds feature `name` with weight `w`
+    // =====================================================================
+    // Kernel methods
+    // =====================================================================
+
+    /**
+     * Adds the feature {@code name} with weight {@code w} to this neuron.
+     *
+     * @param name
+     *            the name of the feature to add (e.g., "glucose")
+     * @param w
+     *            the starting weight of the feature
+     * @updates this
+     * @requires name is not already a feature of this
+     * @ensures this has feature name with weight w (plus all old features)
+     */
     public void addFeature(String name, double w) {
-        /* TODO: weights.add */ }
+        this.weights.add(name, w);
+    }
 
-    // Removes any one feature and returns it as a (name, weight) pair
+    /**
+     * Removes any one feature from this neuron and reports it as a (name,
+     * weight) pair.
+     *
+     * @return the feature that was removed
+     * @updates this
+     * @requires numFeatures() > 0
+     * @ensures the returned pair was a feature of #this and is no longer in
+     *          this
+     */
     public Map.Pair<String, Double> removeAnyFeature() {
-        /* TODO */ }
+        return this.weights.removeAny();
+    }
 
-    // Reports how many features this neuron has
+    /**
+     * Reports how many features this neuron has.
+     *
+     * @return the number of features
+     * @ensures numFeatures = |this.weights|
+     */
     public int numFeatures() {
-        /* TODO */ }
+        return this.weights.size();
+    }
 
-    // Swaps in a new bias and returns the old one
+    /**
+     * Replaces the bias of this neuron with {@code b} and reports the old bias.
+     *
+     * @param b
+     *            the new bias
+     * @return the old bias
+     * @updates this
+     * @ensures bias = b and replaceBias = #bias
+     */
     public double replaceBias(double b) {
-        /* TODO */ }
+        // TODO: save the old bias, set the new one, return the old one
+        double oldBias = this.bias;
+        this.bias = b;
+        return oldBias; // placeholder so the file compiles; replace this line
+    }
 
-    // ---------- Secondary methods (use ONLY kernel methods!) ----------
+    // =====================================================================
+    // Secondary methods (use ONLY the kernel methods above!)
+    // =====================================================================
+
+    /**
+     * Reports the weighted sum of the given feature values: each feature's
+     * weight times its value, all added together, plus the bias.
+     *
+     * @param features
+     *            maps each feature name to its value for one example (e.g., one
+     *            patient)
+     * @return the weighted sum
+     * @requires features has exactly the same names as the features of this
+     * @ensures weightedSum = bias + sum of (weight(name) * features(name)) over
+     *          every feature, and this is unchanged
+     */
     public double weightedSum(Map<String, Double> features) {
-        /* TODO */ }
+        // TODO:
+        // 1. Read the bias with replaceBias (swap 0 in, then put it back)
+        // 2. Make a temp Map1L<String, Double>
+        // 3. While numFeatures() > 0: removeAnyFeature, add
+        //    weight * features.value(name) to the sum, add the pair to temp
+        // 4. this.weights.transferFrom(temp) to put everything back
+        // 5. Return the sum
+        return 0.0; // placeholder so the file compiles; replace this line
+    }
 
+    /**
+     * Reports the neuron's prediction for the given feature values: the sigmoid
+     * of the weighted sum, which is always between 0 and 1.
+     *
+     * @param features
+     *            maps each feature name to its value for one example
+     * @return a value in (0, 1); closer to 1 means "more likely high risk"
+     * @requires features has exactly the same names as the features of this
+     * @ensures predict = 1 / (1 + e^(-weightedSum(features)))
+     */
     public double predict(Map<String, Double> features) {
-        /* TODO */ }
+        // TODO: call weightedSum, then apply 1.0 / (1.0 + Math.exp(-z))
+        return 0.0; // placeholder so the file compiles; replace this line
+    }
 
+    /**
+     * Performs one step of training: nudges every weight and the bias so the
+     * prediction for {@code features} gets closer to {@code label}.
+     *
+     * @param features
+     *            maps each feature name to its value for one example
+     * @param label
+     *            the correct answer for this example (1 = high risk, 0 = low
+     *            risk)
+     * @param learningRate
+     *            how big each nudge is (e.g., 0.5)
+     * @updates this
+     * @requires features has exactly the same names as the features of this,
+     *           and learningRate > 0
+     * @ensures each weight w becomes w + learningRate * (label - predict) *
+     *          value, and the bias becomes bias + learningRate * (label -
+     *          predict)
+     */
     public void train(Map<String, Double> features, double label,
             double learningRate) {
-        /* TODO */ }
+        // TODO:
+        // 1. error = label - predict(features)   (do this FIRST)
+        // 2. Same remove-all loop as weightedSum, but add each feature to
+        //    temp with its NEW weight: w + learningRate * error * value
+        // 3. this.weights.transferFrom(temp)
+        // 4. Update the bias with replaceBias
+    }
 
+    /**
+     * Reports the name of the feature with the largest absolute weight, i.e.,
+     * the feature that has the most influence on the prediction.
+     *
+     * @return the name of the most influential feature
+     * @requires numFeatures() > 0
+     * @ensures |weight(mostInfluentialFeature)| is the largest of all
+     *          |weight(name)|, and this is unchanged
+     */
     public String mostInfluentialFeature() {
-        /* TODO */ }
+        // TODO: same remove-all loop; keep track of the name with the
+        // biggest Math.abs(weight); put everything back; return the name
+        return ""; // placeholder so the file compiles; replace this line
+    }
 
-    // ---------- Main: the client view ----------
+    // =====================================================================
+    // Main: the client view
+    // =====================================================================
+
+    /**
+     * Builds a small, made-up patient dataset, trains a FeatureNeuron on it,
+     * and shows the predictions before and after training along with the most
+     * influential feature. The data is invented for demonstration only; this is
+     * not a medical tool.
+     *
+     * @param args
+     *            the command line arguments (not used)
+     */
     public static void main(String[] args) {
-        /* TODO */ }
+        // TODO:
+        // 1. Make a FeatureNeuron; add "age", "heartRate", "glucose" (w = 0)
+        // 2. Make ~6 patients (Map1L<String, Double>), values scaled 0 to 1,
+        //    with labels (1 = high risk, 0 = low risk)
+        // 3. Print predictions BEFORE training
+        // 4. Train ~1000 times over all patients (learningRate ~0.5)
+        // 5. Print predictions AFTER training
+        // 6. Print mostInfluentialFeature()
+        // 7. Predict a brand-new patient
+        // 8. Print a note that the data is made up / not a medical tool
+    }
 }
