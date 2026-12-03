@@ -95,7 +95,6 @@ public class FeatureNeuron {
      * @ensures bias = b and replaceBias = #bias
      */
     public double replaceBias(double b) {
-        // TODO: save the old bias, set the new one, return the old one
         double oldBias = this.bias;
         this.bias = b;
         return oldBias; // placeholder so the file compiles; replace this line
@@ -118,14 +117,25 @@ public class FeatureNeuron {
      *          every feature, and this is unchanged
      */
     public double weightedSum(Map<String, Double> features) {
-        // TODO:
-        // 1. Read the bias with replaceBias (swap 0 in, then put it back)
-        // 2. Make a temp Map1L<String, Double>
-        // 3. While numFeatures() > 0: removeAnyFeature, add
-        //    weight * features.value(name) to the sum, add the pair to temp
-        // 4. this.weights.transferFrom(temp) to put everything back
-        // 5. Return the sum
-        return 0.0; // placeholder so the file compiles; replace this line
+        // reads bias by swapping with 0.0
+        double b = this.replaceBias(0.0);
+        // puts bias back in after reading
+        this.replaceBias(b);
+        // sum starts with the bias
+        double sum = b;
+        // Temporary map to hold features while we take them out of this
+        Map<String, Double> temp = new Map1L<>();
+        while (this.numFeatures() > 0) {
+            // takes one (name,weight) pair out
+            Map.Pair<String, Double> f = this.removeAnyFeature();
+            // multiplies weight by matching input value
+            sum = sum + f.value() * features.value(f.key());
+            // stores it in temp so it isn't lost
+            temp.add(f.key(), f.value());
+        }
+        // moves every feature back into this
+        this.weights.transferFrom(temp);
+        return sum;
     }
 
     /**
