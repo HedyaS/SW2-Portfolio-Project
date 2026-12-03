@@ -118,7 +118,7 @@ Below is further rationale/explanation for the rubric items above:
 
 Argumnent:
 
-I think the most managable project choices for me were beftwwen my first and second idea. I think that desig 1 (neuron) would of been the easiest to omplements, but i am really interested in design 2 (Featureneuron) because it seems a little bit more challeging but also doable in the time frame I have. It also heavily aligns with the side of work i want to go int( healthcare + AI), and I think that having the design labels for each weight being a health feature would add to my project. This way I would be able to make a risk prediction and report which feature had the biggest impact. I think that this also directly connects to the reaserch I did over the last summer with the STATE model. Design 2 has the same number of methods as design choice 1 and it is build on the Map compnent which I have already used in class. If design 2 hapens to be too much I can always fall back into desig 1 if needed.
+I think the most manageable project choices for me were between my first and second idea. I think that Design  1 (`Neuron`) would have been the easiest to implement, but I am really interested in Design 2 (`FeatureNeuron`) because it seems a little bit more challenging but also doable in the time frame I have. I also had to consider my own limitations: I am still fairly new to coding, so things can take me longer than other people, and between classes and dance, my time is limited. That is part of why I kept the design small. It also heavily aligns with the side of work I want to go into (healthcare + AI), and I think that having each weight labeled with a health feature would add to my project. This way I would be able to make a risk prediction and report which feature had the biggest impact. I think that this also directly connects to the research I did last summer with the STATE model. Design 2 has the same number of methods as Design 1, and it is built on the `Map` component, which I have already used in class. If Design 2 happens to be too much, I can always fall back to Design 1, since the math is the same.
 
 
 
@@ -133,7 +133,7 @@ I think the most managable project choices for me were beftwwen my first and sec
 > we'll want a branch that you can later make a pull request from with all
 > your changes.
 
-<!-- TODO: make a new branch from main then delete this comment -->
+
 
 ## Assignment Tasks
 
