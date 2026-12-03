@@ -6,7 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
+// Added for new features.
+// Changed for changes in existing functionality.
+// Deprecated for soon-to-be removed features.
+// Removed for now removed features.
+// Fixed for any bug fixes.
+// Security in case of vulnerabilities.
 
+
+
+## [2026.12.03]
+
+### Added
+- Added component 3 (TrainableNeuron) design in 01 component-brainstorming
+- Completed all component designs in 01 component-brainstorming
 
 ## [2026.12.02]
 
