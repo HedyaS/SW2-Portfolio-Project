@@ -20,6 +20,9 @@ the following form: YYYY.0M.0D.
 ### Added
 - Added component 3 (TrainableNeuron) design in 01 component-brainstorming
 - Completed all component designs in 01 component-brainstorming
+- added design choice arugment
+- Added FeatureNeuron.java (02- component-proof-of-concept)
+- Added kernal methods in FeatureNeuron.java as part of part 02
 
 ## [2026.12.02]
 
