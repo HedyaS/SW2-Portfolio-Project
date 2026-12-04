@@ -13,7 +13,11 @@ the following form: YYYY.0M.0D.
 // Fixed for any bug fixes.
 // Security in case of vulnerabilities.
 
+## [2026.12.04]
 
+### Added
+
+- Finish FeatureNeuron proof of concept
 
 ## [2026.12.03]
 
