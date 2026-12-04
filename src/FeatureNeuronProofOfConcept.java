@@ -12,7 +12,7 @@ import components.map.Map1L;
  *
  * @author Hedya Sangam
  */
-public class FeatureNeuron {
+public class FeatureNeuronProofOfConcept {
 
     // =====================================================================
     // Representation (fields)
@@ -37,7 +37,7 @@ public class FeatureNeuron {
      *
      * @ensures numFeatures() = 0 and bias = 0
      */
-    public FeatureNeuron() {
+    public FeatureNeuronProofOfConcept() {
         this.weights = new Map1L<>();
         this.bias = 0.0;
     }
@@ -229,7 +229,7 @@ public class FeatureNeuron {
     /**
      * Builds one patient's feature map from age, heart rate, and glucose
      * values. Each value is already scaled to be between 0 and 1
-     * 
+     *
      * @param age
      *            scaled age
      * @param heartRate
@@ -258,7 +258,7 @@ public class FeatureNeuron {
     public static void main(String[] args) {
         final int label = 3;
         // Build the neuron with three health features all starting at 0
-        FeatureNeuron neuron = new FeatureNeuron();
+        FeatureNeuronProofOfConcept neuron = new FeatureNeuronProofOfConcept();
         neuron.addFeature("age", 0.0);
         neuron.addFeature("heartRate", 0.0);
         neuron.addFeature("glucose", 0.0);
