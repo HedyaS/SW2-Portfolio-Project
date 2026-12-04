@@ -97,7 +97,7 @@ public class FeatureNeuron {
     public double replaceBias(double b) {
         double oldBias = this.bias;
         this.bias = b;
-        return oldBias; // placeholder so the file compiles; replace this line
+        return oldBias;
     }
 
     // =====================================================================
@@ -150,7 +150,7 @@ public class FeatureNeuron {
      */
     public double predict(Map<String, Double> features) {
         double z = this.weightedSum(features);
-        // the equation basically makes any number something inbetween 0 ad 1
+        // the equation basically makes any number something in between 0 ad 1
         return 1.0 / (1.0 + Math.exp(-z));
     }
 
@@ -178,11 +178,9 @@ public class FeatureNeuron {
         double error = label - this.predict(features);
         // make the temporary map for the updated weights
         Map<String, Double> temp = new Map1L<>();
-
         while (this.numFeatures() > 0) {
-
             Map.Pair<String, Double> f = this.removeAnyFeature();
-            // features with bigger values get a bigger weight
+            // features with bigger values get a bigger change
             double newWeight = f.value()
                     + (learningRate * error * features.value(f.key()));
             // put the feature back with the new weight
@@ -204,9 +202,24 @@ public class FeatureNeuron {
      *          |weight(name)|, and this is unchanged
      */
     public String mostInfluentialFeature() {
-        // TODO: same remove-all loop; keep track of the name with the
-        // biggest Math.abs(weight); put everything back; return the name
-        return ""; // placeholder so the file compiles; replace this line
+        String bestName = "";
+        // -1 so the feature is always bigger(abs value of weight is > 0)
+        double bestSize = -1.0;
+
+        Map<String, Double> temp = new Map1L<>();
+        while (this.numFeatures() > 0) {
+            Map.Pair<String, Double> f = this.removeAnyFeature();
+            // compare by size and ignore the sign
+            // because a big negative weight also counts
+            if (Math.abs(f.value()) > bestSize) {
+                bestSize = Math.abs(f.value());
+                bestName = f.key();
+            }
+            // put the feature back- unchanged
+            temp.add(f.key(), f.value());
+        }
+        this.weights.transferFrom(temp);
+        return bestName;
     }
 
     // =====================================================================
@@ -214,24 +227,105 @@ public class FeatureNeuron {
     // =====================================================================
 
     /**
-     * Builds a small, made-up patient dataset, trains a FeatureNeuron on it,
-     * and shows the predictions before and after training along with the most
-     * influential feature. The data is invented for demonstration only; this is
-     * not a medical tool.
+     * Builds one patient's feature map from age, heart rate, and glucose
+     * values. Each value is already scaled to be between 0 and 1
+     * 
+     * @param age
+     *            scaled age
+     * @param heartRate
+     *            scaled heart rate
+     * @param glucose
+     *            scaled glucose
+     * @return a map of feature names to values
+     */
+    private static Map<String, Double> makePatient(double age, double heartRate,
+            double glucose) {
+        Map<String, Double> p = new Map1L<>();
+        p.add("age", age);
+        p.add("heartRate", heartRate);
+        p.add("glucose", glucose);
+        return p;
+    }
+
+    /**
+     * Trains a FeatureNeuron on a small made up patient dataset and shows what
+     * it learned. The data is invented for demonstration only, this is not a
+     * medical tool.
      *
      * @param args
      *            the command line arguments (not used)
      */
     public static void main(String[] args) {
-        // TODO:
-        // 1. Make a FeatureNeuron; add "age", "heartRate", "glucose" (w = 0)
-        // 2. Make ~6 patients (Map1L<String, Double>), values scaled 0 to 1,
-        //    with labels (1 = high risk, 0 = low risk)
-        // 3. Print predictions BEFORE training
-        // 4. Train ~1000 times over all patients (learningRate ~0.5)
-        // 5. Print predictions AFTER training
-        // 6. Print mostInfluentialFeature()
-        // 7. Predict a brand-new patient
-        // 8. Print a note that the data is made up / not a medical tool
+        final int label = 3;
+        // Build the neuron with three health features all starting at 0
+        FeatureNeuron neuron = new FeatureNeuron();
+        neuron.addFeature("age", 0.0);
+        neuron.addFeature("heartRate", 0.0);
+        neuron.addFeature("glucose", 0.0);
+        System.out.println("Neuron created with " + neuron.numFeatures()
+                + " features: age, heartRate, glucose");
+
+        // made up patients - [age, heartRate, glucose, label]
+        final double[][] data = { { 0.3, 0.4, 0.9, 1 }, { 0.5, 0.5, 0.8, 1 },
+                { 0.7, 0.6, 0.85, 1 }, { 0.6, 0.5, 0.2, 0 },
+                { 0.2, 0.3, 0.1, 0 }, { 0.8, 0.6, 0.3, 0 } };
+
+        // predictions before training (all the weights are 0)
+        System.out.println("\nBefore training: ");
+        for (int i = 0; i < data.length; i++) {
+            Map<String, Double> p = makePatient(data[i][0], data[i][1],
+                    data[i][2]);
+            String actual = "low";
+            if (data[i][label] == 1) {
+                actual = "HIGH";
+            }
+
+            System.out.println("  Patient " + (i + 1) + " (actual " + actual
+                    + "): predicted risk " + neuron.predict(p));
+        }
+
+        // train- show every patient to the neuron many times
+        final int epochs = 1000;
+        final double learningRate = 0.5;
+        for (int e = 0; e < epochs; e++) {
+            for (int i = 0; i < data.length; i++) {
+                Map<String, Double> p = makePatient(data[i][0], data[i][1],
+                        data[i][2]);
+                neuron.train(p, data[i][label], learningRate);
+            }
+        }
+        // predictions after training
+        System.out.println("\nAfter training(" + epochs + " rounds):");
+        for (int i = 0; i < data.length; i++) {
+            Map<String, Double> p = makePatient(data[i][0], data[i][1],
+                    data[i][2]);
+            String actual = "low";
+            if (data[i][label] == 1) {
+                actual = "HIGH";
+            }
+
+            System.out.println("  Patient " + (i + 1) + " (actual " + actual
+                    + "): predicted risk " + neuron.predict(p));
+        }
+
+        // which feature mattered the most
+        System.out.println("\nMost influential feature: "
+                + neuron.mostInfluentialFeature());
+
+        // new patient
+        final double newAge = 0.4;
+        final double newHeartRate = 0.5;
+        final double newGlucose = 0.75;
+        Map<String, Double> newPatient = makePatient(newAge, newHeartRate,
+                newGlucose);
+        System.out.printf(
+                "%nNew patient (glucose: %.2f): predicted risk %.3f%n",
+                newGlucose, neuron.predict(newPatient));
+
+        // note
+        System.out.println("\nNote: THIS DATA IS MADE UP FOR DEMONSTRATION."
+                + "\nTHIS IS NOT A MEDICAL TOOL.");
+
     }
+
 }
