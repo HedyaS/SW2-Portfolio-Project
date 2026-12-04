@@ -17,7 +17,15 @@ the following form: YYYY.0M.0D.
 
 ### Added
 
-- Finish FeatureNeuron proof of concept
+- Designed kernel and enhanced interfaces for FeatureNeuron component
+- Added a hierarchy diagram for FeatureNeuron
+
+### Updated
+
+- Changed design so `removeAnyFeature` returns a `Map.Pair` instead of a
+  custom `Feature` class
+- Renamed the proof of concept to FeatureNeuronProofOfConcept so the
+  enhanced interface can use the name FeatureNeuron
 
 ## [2026.12.03]
 
