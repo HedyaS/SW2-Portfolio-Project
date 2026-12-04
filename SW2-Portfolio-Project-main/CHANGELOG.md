@@ -22,7 +22,8 @@ the following form: YYYY.0M.0D.
 - Completed all component designs in 01 component-brainstorming
 - added design choice arugment
 - Added FeatureNeuron.java (02- component-proof-of-concept)
-- Added kernal methods in FeatureNeuron.java as part of part 02
+- Completed kernal methods in FeatureNeuron.java as part of part 02
+- Added Secondary methods(predict and train) in FeatureNeuron.java as part of part
 
 ## [2026.12.02]
 

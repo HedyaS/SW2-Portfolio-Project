@@ -107,7 +107,7 @@ Below is further rationale/explanation for the rubric items above:
 > images in this section.
 
 Answer:
-  I am really interesting in working within the itersection of computer science and healthcare. Spesifically, i would like to work with LLMs ad AI as well. I have some experience reaserching the model STATE and i have tried to start my own projects before, but i never really saw them through. I am glad this assisngmed gives me the fredom to make my own project and also counts as a grade as it gived me motivation to finish a project of my own. I am currently iteresested in reaserch, I was recently introducd to bacteriophages on a previous class, and I am really interested by them, so I would like to somehow work iwth them in the future. But for now, I am trying to start some basic/introductory biology/health related projects.
+  I am really interested in working within the itersection of computer science and healthcare. Spesifically, i would like to work with LLMs ad AI as well. I have some experience reaserching the model STATE and i have tried to start my own projects before, but i never really saw them through. I am glad this assisngmed gives me the fredom to make my own project and also counts as a grade as it gived me motivation to finish a project of my own. I am currently iteresested in reaserch, I was recently introducd to bacteriophages on a previous class, and I am really interested by them, so I would like to somehow work iwth them in the future. But for now, I am trying to start some basic/introductory biology/health related projects.
 
 ## Assignment
 

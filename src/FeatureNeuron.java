@@ -174,12 +174,24 @@ public class FeatureNeuron {
      */
     public void train(Map<String, Double> features, double label,
             double learningRate) {
-        // TODO:
-        // 1. error = label - predict(features)   (do this FIRST)
-        // 2. Same remove-all loop as weightedSum, but add each feature to
-        //    temp with its NEW weight: w + learningRate * error * value
-        // 3. this.weights.transferFrom(temp)
-        // 4. Update the bias with replaceBias
+        // find the error first before the weight is changed
+        double error = label - this.predict(features);
+        // make the temporary map for the updated weights
+        Map<String, Double> temp = new Map1L<>();
+
+        while (this.numFeatures() > 0) {
+
+            Map.Pair<String, Double> f = this.removeAnyFeature();
+            // features with bigger values get a bigger weight
+            double newWeight = f.value()
+                    + (learningRate * error * features.value(f.key()));
+            // put the feature back with the new weight
+            temp.add(f.key(), newWeight);
+        }
+        this.weights.transferFrom(temp);
+        // the bias should be like a weight which input is always 1
+        double b = this.replaceBias(0.0);
+        this.replaceBias(b + learningRate * error);
     }
 
     /**
