@@ -149,8 +149,9 @@ public class FeatureNeuron {
      * @ensures predict = 1 / (1 + e^(-weightedSum(features)))
      */
     public double predict(Map<String, Double> features) {
-        // TODO: call weightedSum, then apply 1.0 / (1.0 + Math.exp(-z))
-        return 0.0; // placeholder so the file compiles; replace this line
+        double z = this.weightedSum(features);
+        // the equation basically makes any number something inbetween 0 ad 1
+        return 1.0 / (1.0 + Math.exp(-z));
     }
 
     /**
