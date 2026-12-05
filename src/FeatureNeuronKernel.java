@@ -8,7 +8,7 @@ import components.standard.Standard;
  * * @mathmodel type FeatureNeuronKernel is modeled by (features: a finite set
  * of (name: string, weight: real) pairs where no two pairs have the same name,
  * bias: real)
- * 
+ *
  * @initially <pre>
  * ():
  *  ensures this = (features: {}, bias: 0)
@@ -29,6 +29,16 @@ public interface FeatureNeuronKernel extends Standard<FeatureNeuron> {
      *          and this.bias = #this.bias
      */
     void addFeature(String name, double w);
+
+    /**
+     * Reports whether {@code name} is the name of a feature of this.
+     *
+     * @param name
+     *            the feature name to look for
+     * @return true if name is a feature of this, false otherwise
+     * @ensures hasFeature = (name is the name of a pair in this.features)
+     */
+    boolean hasFeature(String name);
 
     /**
      * Removes any one feature from this and reports it as a (name, weight)
