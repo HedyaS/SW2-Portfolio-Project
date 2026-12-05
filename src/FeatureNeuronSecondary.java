@@ -48,18 +48,25 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
     @Override
     public double weightedSum(Map<String, Double> features) {
         assert features != null : "Violation of: features is not null";
+        // the sum starts with the bias
         double b = bias(this);
         double sum = b;
-        FeatureNeuro temp = this.newInstance();
+        // empty neuron (same type as this) to hold features while looping
+        FeatureNeuron temp = this.newInstance();
+        // loop condition checks removeAnyfeature's precondition
         while (this.numFeatures() > 0) {
             Map.Pair<String, Double> f = this.removeAnyFeature();
+            // check Map.Pair valu's precondition before calling it
             assert features.hasKey(f.key()) : "Violation of: features has "
                     + "evry feature name of this";
             sum = sum + f.value() * features.value(f.key());
+            // all names are already unique, so f.key() is never already in temp
+            // assert checks assFeature's precodition
             assert !temp.hasFeature(f.key()) : "Violation of: name is not "
                     + "already a feature of tem";
             temp.addFeature(f.key(), f.value());
         }
+        // tem bias is 0, so give it real bias ad then restore this
         temp.replaceBias(b);
         this.transferFrom(temp);
         return sum;
@@ -67,27 +74,62 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
 
     @Override
     public double predict(Map<String, Double> features) {
-        // TODO: call weightedSum, then return 1.0 / (1.0 + Math.exp(-z))
-        return 0.0; // placeholder; replace
+        assert features != null : "Violation of: features os not null";
+        // the sigmoid turns any number into between 0 and 1
+        double z = this.weightedSum(features);
+        return 1.0 / (1.0 + Math.exp(-z));
     }
 
     @Override
     public void train(Map<String, Double> features, double label,
             double learningRate) {
-        // TODO: assert features != null and learningRate > 0
-        // TODO: error = label - predict(features)   (do this FIRST)
-        // TODO: THE PATTERN, but add each feature to temp with its NEW
-        //       weight: w + learningRate * error * features.value(name)
-        // TODO: step 4 is different here: give temp the NEW bias,
-        //       b + learningRate * error
+        assert features != null : "Violation of: features is not null";
+        assert learningRate > 0 : "Violation of: learningRate >0";
+
+        // compute the error first, usig the neuron before any cahnges
+        double error = label = this.predict(features);
+        double b = bias(this);
+
+        FeatureNeuron temp = this.newInstance();
+        while (this.numFeatures() > 0) {
+            Map.Pair<String, Double> f = this.removeAnyFeature();
+            assert features.hasKey(f.key()) : "Violation of: features has "
+                    + "every feature name of this";
+            // features with bigger values get a bigger change
+
+            double newWeight = f.value()
+                    + learningRate * error * features.value(f.key());
+            assert !temp.hasFeature(f.key()) : "Violation of: name is not "
+                    + "already a feature of temp";
+            temp.addFeature(f.key(), newWeight);
+        }
+        // the bias is like a weight input whose input is always 1
+        temp.replaceBias(b + learningRate * error);
+        this.transferFrom(temp);
     }
 
     @Override
     public String mostInfluentialFeature() {
-        // TODO: assert numFeatures() > 0 (this method's own @requires)
-        // TODO: THE PATTERN; track the name with the biggest
-        //       Math.abs(weight) (start bestSize at -1.0)
-        return ""; // placeholder; replace
+        assert this.numFeatures() > 0 : "violation of: numFeatures() > 0";
+        String bestName = "";
+        // -1 so the first feature is always bigger
+        double bestSize = -1.0;
+        double b = bias(this);
+        FeatureNeuron temp = this.newInstance();
+        while (this.numFeatures() > 0) {
+            Map.Pair<String, Double> f = this.removeAnyFeature();
+            // compare by soze, ignoring sign (big negitive matter too)
+            if (Math.abs(f.value()) > bestSize) {
+                bestSize = Math.abs(f.value());
+                bestName = f.key();
+            }
+            assert !temp.hasFeature(f.key()) : "Violation of: name is not "
+                    + "already a feature of temp";
+            temp.addFeature(f.key(), f.value());
+        }
+        temp.replaceBias(b);
+        this.transferFrom(temp);
+        return bestName;
     }
 
     /*
@@ -96,11 +138,28 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
 
     @Override
     public String toString() {
-        // TODO: build a String like
-        //       {bias=0.5, features={age=0.2, glucose=1.3}}
-        // hint: use a StringBuilder and THE PATTERN; use a boolean "first"
-        //       so you only put ", " BETWEEN features
-        return ""; // placeholder; replace
+        // builds something like : { bias = 0.5, features = {age = 0.2, glucose= 1.3}}
+        double b = bias(this);
+        StringBuilder sb = new StringBuilder("{bias =" + b + ", features ={");
+
+        FeatureNeuron temp = this.newInstance();
+        boolean first = true;
+        while (this.numFeatures() > 0) {
+            Map.Pair<String, Double> f = this.removeAnyFeature();
+            //put a comma between features
+            if (!first) {
+                sb.append(", ");
+            }
+            sb.append(f.key()).append("=").append(f.value());
+            first = false;
+            assert !temp.hasFeature(f.key()) : "Violation of: name is not "
+                    + "already a feature of temp";
+            temp.addFeature(f.key(), f.value());
+        }
+        temp.replaceBias(b);
+        this.transferFrom(temp);
+        sb.append("}}");
+        return sb.toString();
     }
 
     @Override

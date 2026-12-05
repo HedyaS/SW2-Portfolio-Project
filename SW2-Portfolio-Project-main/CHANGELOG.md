@@ -13,6 +13,14 @@ the following form: YYYY.0M.0D.
 // Fixed for any bug fixes.
 // Security in case of vulnerabilities.
 
+
+## [2026.12.05]
+
+### Added
+
+- FeatureNeuronSecodary Methods
+
+
 ## [2026.12.04]
 
 ### Added
